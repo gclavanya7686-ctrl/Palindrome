@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f5f7fa;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1em;
+      width: 60%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin-left: 10px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+    }
+
+    .result.success {
+      color: green;
+    }
+
+    .result.fail {
+      color: red;
+    }
+
+    .reversed {
+      font-size: 0.9em;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    .clear-btn {
+      margin-top: 20px;
+      background: #dc3545;
+    }
+
+    .clear-btn:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🔁 Palindrome Checker</h1>
+
+  <input id="input" type="text" placeholder="Type something..." />
+  <button onclick="check()">Check</button>
+  <button class="clear-btn" onclick="clearInput()">Clear</button>
+
+  <div class="result" id="result">Waiting for input...</div>
+  <div class="reversed" id="reversedText"></div>
+
+  <script>
+    const input = document.getElementById("input");
+    const result = document.getElementById("result");
+    const reversedText = document.getElementById("reversedText");
+
+    function normalize(str) {
+      return str.toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function reverseString(str) {
+      return str.split("").reverse().join("");
+    }
+
+    function check() {
+      const original = input.value;
+      const cleaned = normalize(original);
+      const reversed = reverseString(cleaned);
+
+      reversedText.textContent = `Reversed (cleaned): ${reversed}`;
+
+      if (!original.trim()) {
+        result.textContent = "⚠️ Please enter some text!";
+        result.className = "result fail";
+        return;
+      }
+
+      if (cleaned === reversed) {
+        result.textContent = "✅ Yes! It's a palindrome.";
+        result.className = "result success";
+      } else {
+        result.textContent = "❌ Not a palindrome.";
+        result.className = "result fail";
+      }
+    }
+
+    function clearInput() {
+      input.value = "";
+      result.textContent = "Waiting for input...";
+      result.className = "result";
+      reversedText.textContent = "";
+      input.focus();
+    }
+
+    // Allow pressing Enter to check
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        check();
+      }
+    });
+  </script>
+</body>
+
+</html>
